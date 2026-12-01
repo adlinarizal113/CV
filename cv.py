@@ -9,8 +9,8 @@ import time
 
 # Page configuration
 st.set_page_config(
-    page_title='AI Image Classifier',
-    page_icon='🔍',
+    page_title='Computer Vision: Image Classification',
+    page_icon='💻',
     layout='centered'
 )
 
