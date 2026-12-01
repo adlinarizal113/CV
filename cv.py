@@ -23,12 +23,6 @@ st.html("""
         padding-bottom: 2rem;
     }
 
-    div[data-testid="stMetric"] {
-        border: 1px solid #e5e7eb;
-        padding: 16px;
-        border-radius: 12px;
-    }
-
     div[data-testid="stFileUploader"] {
         border: 1px solid #e5e7eb;
         padding: 15px;
@@ -50,7 +44,7 @@ st.html("""
 """)
 
 # Dashboard header
-st.title('🔍 AI Image Classifier')
+st.title('💻 Computer Vision: Image Classification')
 
 st.caption(
     'Powered by ResNet18 | BSD3513 - Lab Report 5'
@@ -58,6 +52,7 @@ st.caption(
 
 st.divider()
 
+# Processing device
 device = torch.device('cpu')
 
 # Colour palette
@@ -68,15 +63,6 @@ colors = [
     '#F59E0B',  # Orange
     '#EC4899'   # Pink
 ]
-
-# Model information
-col1, col2 = st.columns(2)
-
-with col1:
-    st.metric('Model', 'ResNet18')
-
-with col2:
-    st.metric('Processing Device', 'CPU')
 
 
 # Load and cache the pre-trained model
@@ -144,7 +130,6 @@ if 'threshold' not in st.session_state:
     st.session_state.threshold = 70
 
 
-# Image upload section
 st.subheader('Upload an Image')
 
 uploaded_file = st.file_uploader(
@@ -160,6 +145,7 @@ classify_button = st.button(
 )
 
 image = None
+
 
 # Image processing
 if uploaded_file is not None:
@@ -227,14 +213,13 @@ else:
         'Please upload an image to begin classification.'
     )
 
-
-# Uploaded image and prediction summary
 if image is not None:
 
     st.divider()
 
     col1, col2 = st.columns([1, 1])
 
+    # Uploaded image
     with col1:
 
         st.subheader('Uploaded Image')
@@ -267,6 +252,7 @@ if image is not None:
                 f'**Colour mode:** {image.mode}'
             )
 
+    # Classification summary
     with col2:
 
         st.subheader('Classification Summary')
@@ -323,7 +309,6 @@ if image is not None:
 
 st.divider()
 
-# Navigation tabs
 tab1, tab2, tab3 = st.tabs([
 
     '📊 Results',
@@ -471,7 +456,7 @@ with tab1:
 
         st.divider()
 
-        # Prediction table
+        # Detailed prediction table
         with st.expander('View Detailed Prediction Results'):
 
             table_results = display_results.copy()
@@ -572,11 +557,6 @@ with tab2:
 - High prediction confidence does not guarantee accuracy.
 """)
 
-
-# ==========================================
-# TAB 3: PROCESS FLOW
-# ==========================================
-
 with tab3:
 
     st.subheader('Image Classification Process')
@@ -654,8 +634,6 @@ with tab3:
                 '</div>'
             )
 
-
-# Footer
 st.divider()
 
 st.caption(
