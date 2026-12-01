@@ -1,3 +1,4 @@
+
 import streamlit as st
 import torch
 from torchvision import models
@@ -21,6 +22,7 @@ def load_model():
 # Preprocess the image and calculate the top five probabilities.
 def predict_image(image, model, weights):
     batch = weights.transforms()(image).unsqueeze(0).to(device)
+
     with torch.no_grad():
         output = model(batch)
         probabilities = torch.softmax(output[0], dim=0)
@@ -55,11 +57,17 @@ if uploaded_file is not None:
 
         with col2:
             st.subheader('Classification Results')
-            st.metric('Top Prediction', results.iloc[0]['Class'])
+
+            st.metric(
+                'Top Prediction',
+                results.iloc[0]['Class']
+            )
+
             st.metric(
                 'Prediction Probability',
                 f"{results.iloc[0]['Probability (%)']:.2f}%"
             )
+
             st.dataframe(results.round(2), hide_index=True)
 
         # Top-5 prediction visualisation
@@ -82,38 +90,25 @@ if uploaded_file is not None:
 
         # Display horizontal probability bars
         for i, row in results.iterrows():
-            label = row['Class']
+            label = row['Class'].title()
             probability = float(row['Probability (%)'])
             color = colors[i]
 
-            st.markdown(
-                f"""
-                <div style="margin-bottom: 18px;">
-                    <div style="
-                        display: flex;
-                        justify-content: space-between;
-                        margin-bottom: 6px;
-                        font-weight: 500;">
-                        <span>{label.title()}</span>
-                        <span>{probability:.2f}%</span>
-                    </div>
-
-                    <div style="
-                        background-color: #eeeeee;
-                        border-radius: 10px;
-                        height: 14px;">
-
-                        <div style="
-                            background-color: {color};
-                            width: {probability}%;
-                            height: 14px;
-                            border-radius: 10px;">
-                        </div>
-
-                    </div>
-                </div>
-                """,
-                unsafe_allow_html=True
+            st.html(
+                f'<div style="margin-bottom:18px;">'
+                f'<div style="display:flex;'
+                f'justify-content:space-between;'
+                f'margin-bottom:6px;font-weight:500;">'
+                f'<span>{label}</span>'
+                f'<span>{probability:.2f}%</span>'
+                f'</div>'
+                f'<div style="background-color:#eeeeee;'
+                f'border-radius:10px;height:14px;">'
+                f'<div style="background-color:{color};'
+                f'width:{probability}%;height:14px;'
+                f'border-radius:10px;"></div>'
+                f'</div>'
+                f'</div>'
             )
 
         st.caption(
@@ -137,3 +132,4 @@ with st.expander('AI capability and process path'):
         'CPU ResNet18 inference → softmax → top-5 predictions → '
         'visualisation.'
     )
+
