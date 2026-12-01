@@ -27,8 +27,10 @@ def predict_image(image, model, weights):
     scores, indices = torch.topk(probabilities, 5)
     return pd.DataFrame({'Class': [weights.meta['categories'][i.item()] for i in indices],
                          'Probability (%)': [p.item() * 100 for p in scores]})
-
-uploaded_file = st.file_uploader('Upload an image', type=['jpg', 'jpeg', 'png'])
+uploaded_file = st.file_uploader(
+    'Upload an image',
+    type=['jpg', 'jpeg', 'png', 'avif', 'webp']
+)
 if uploaded_file is not None:
     try:
         image = ImageOps.exif_transpose(Image.open(uploaded_file)).convert('RGB')
